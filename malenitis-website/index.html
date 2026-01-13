@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malenitis - Tienda Premium en Línea</title>
+    
+    <!-- ====== GOOGLE TAG MANAGER (nueva versión) ====== -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G29QF0R6MF"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-G29QF0R6MF');
+      
+      // Configuración adicional para e-commerce
+      gtag('config', 'G-G29QF0R6MF', {
+        'allow_google_signals': true,
+        'allow_ad_personalization_signals': true,
+        'cookie_flags': 'max-age=7200;secure;samesite=none'
+      });
+      
+      // Función global para tracking
+      window.trackGAEvent = function(category, action, label, value) {
+          gtag('event', action, {
+              'event_category': category,
+              'event_label': label,
+              'value': value
+          });
+          console.log(`📊 GA Event: ${category} - ${action} - ${label}`);
+      };
+    </script>
+    <!-- ====== FIN GOOGLE TAG MANAGER ====== -->
+    
+    <!-- ====== ARCHIVO DE DATOS GENERADO AUTOMÁTICAMENTE ====== -->
+    <!-- Este archivo se genera desde el panel de administración -->
+    <script src="datos_malenitis.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6261085233541992" crossorigin="anonymous"></script>
+    <style>
+        /* RESET Y ESTILOS BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+        
+        /* CONTENEDOR PRINCIPAL */
+        .tienda-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+        }
+        
+        /* CONTENIDO PRINCIPAL */
+        .main-content {
+            flex: 1;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        /* SIDEBAR */
+        .sidebar {
+            width: 350px;
+            flex-shrink: 0;
+        }
+        
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo span {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .tagline {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            margin-bottom: 5px;
+            color: #e0e0ff;
+        }
+        
+        .subtitulo {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+            color: #b0b0ff;
+        }
+        
+        /* PANEL ADMIN LINK */
+        .admin-link {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+        }
+        
+        .btn-admin-panel {
+            background: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 20px rgba(255, 65, 108, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .btn-admin-panel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 65, 108, 0.5);
+        }
+        
+        /* REDES SOCIALES */
+        .redes-sociales {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .social-icon.whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        
+        .social-icon.tiktok {
+            background: #000000;
+            color: white;
+        }
+        
+        .social-icon.instagram {
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+            color: white;
+        }
+        
+        .social-icon.facebook {
+            background: #1877F2;
+            color: white;
+        }
+        
+        /* BANNER OFERTA */
+        .oferta-banner {
+            background: linear-gradient(90deg, #FF416C 0%, #FF4B2B 100%);
+            padding: 15px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .oferta-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        /* CATÁLOGO PRODUCTOS */
+        .catalogo {
+            padding: 40px 30px;
+            background: #fafbff;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: #1a1a2e;
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eef2ff;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .producto {
+            background: white;
+            border: 1px solid #eef2ff;
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .producto:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
+            border-color: #667eea;
+        }
+        
+        .producto-img {
+            width: 100%;
+            height: 200px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #f5f7ff 0%, #eef2ff 100%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .producto-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 15px;
+            transition: transform 0.5s ease;
+        }
+        
+        .producto:hover .producto-img img {
+            transform: scale(1.08);
+        }
+        
+        .producto-titulo {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #1a1a2e;
+            min-height: 60px;
+            font-weight: 600;
+        }
+        
+        .producto-descripcion {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            min-height: 40px;
+            line-height: 1.5;
+        }
+        
+        .producto-precio {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #25D366;
+            margin: 15px 0;
+        }
+        
+        .producto-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: auto;
+        }
+        
+        .cantidad-input {
+            width: 80px;
+            padding: 12px;
+            border: 2px solid #eef2ff;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            background: #fafbff;
+        }
+        
+        .btn-agregar {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-agregar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .destacado-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+        
+        /* CARRITO */
+        .carrito-section {
+            background: #f8f9ff;
+            padding: 40px 30px;
+            border-radius: 25px;
+            margin: 30px;
+        }
+        
+        .carrito-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .carrito-items {
+            max-height: 350px;
+            overflow-y: auto;
+            margin-bottom: 25px;
+        }
+        
+        .carrito-item {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #25D366;
+        }
+        
+        .carrito-cantidad {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .carrito-cantidad button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .carrito-cantidad button:first-child {
+            background: linear-gradient(135deg, #ff7b7b 0%, #ff5252 100%);
+        }
+        
+        .carrito-resumen {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .resumen-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .resumen-item.total {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-top: 10px;
+        }
+        
+        .total-price {
+            color: #25D366;
+        }
+        
+        .btn-comprar {
+            width: 100%;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            border: none;
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn-comprar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+        }
+        
+        .btn-eliminar {
+            background: linear-gradient(135deg, #ff7b7b 0%, #ff5252 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* SIDEBAR TENDENCIAS */
+        .trends-container {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .trends-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eef2ff;
+        }
+        
+        .trends-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .tab-btn {
+            padding: 10px 18px;
+            background: #f8f9ff;
+            border: 2px solid #eef2ff;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .trends-content {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .trend-item {
+            background: #fafbff;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #eef2ff;
+        }
+        
+        .trend-category {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .trend-category.crypto {
+            background: linear-gradient(135deg, #F7931A 0%, #FF9900 100%);
+            color: white;
+        }
+        
+        .trend-category.ia {
+            background: linear-gradient(135deg, #00B4D8 0%, #0077B6 100%);
+            color: white;
+        }
+        
+        .trend-category.tech {
+            background: linear-gradient(135deg, #9D4EDD 0%, #560BAD 100%);
+            color: white;
+        }
+        
+        .trend-category.gaming {
+            background: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%);
+            color: white;
+        }
+        
+        .trend-category.finanzas {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+        }
+        
+        .trend-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+        
+        .trend-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .trend-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 8px 16px;
+            border-radius: 10px;
+            background: rgba(102, 126, 234, 0.1);
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0ff;
+            padding: 40px 30px;
+        }
+        
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .footer-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-align: left;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+        }
+        
+        /* CONTADOR VISITAS */
+        .visit-counter {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+        }
+        
+        /* ADSENSE */
+        .adsense-container {
+            margin: 20px auto;
+            text-align: center;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .tienda-wrapper {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .productos-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-info {
+                grid-template-columns: 1fr;
+            }
+            .carrito-item {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .carrito-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .catalogo, .carrito-section {
+                padding: 20px;
+            }
+            .admin-link {
+                top: 10px;
+                right: 10px;
+            }
+            .btn-admin-panel {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* ANIMACIONES */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- LINK AL PANEL DE ADMINISTRACIÓN -->
+    <div class="admin-link">
+        <a href="admin.html" class="btn-admin-panel" target="_blank">
+            <i class="fas fa-cog"></i> Panel Admin
+        </a>
+    </div>
+
+    <!-- CONTADOR VISITAS -->
+    <div class="visit-counter fade-in">
+        <i class="fas fa-eye"></i>
+        <span id="visit-count">0</span> visitas
+    </div>
+
+    <div class="tienda-wrapper">
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="main-content fade-in">
+            <!-- HEADER -->
+            <header class="header">
+                <div class="logo-container">
+                    <div class="logo-img">
+                        <img src="https://i.postimg.cc/rd7FJcRp/7d631c32.jpg" alt="Logo Malenitis" id="logo-image">
+                    </div>
+                    <div class="logo">
+                        <i class="fas fa-crown" style="color: #FFD700;"></i>
+                        <span>MALENITIS</span>
+                    </div>
+                    <p class="tagline">Tecnología premium a tu alcance</p>
+                    <p class="subtitulo">Envíos rápidos • Garantía • Asistencia 24/7</p>
+                    
+                    <div class="redes-sociales">
+                        <a href="https://wa.me/541150577583" class="social-icon whatsapp" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@undiaalavez_429?lang=en" class="social-icon tiktok" target="_blank">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://www.instagram.com/maru_cam26" class="social-icon instagram" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61568108272254" class="social-icon facebook" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- BANNER OFERTA -->
+            <div class="oferta-banner">
+                <div class="oferta-content">
+                    <i class="fas fa-bolt" style="color: #FFD700;"></i>
+                    <span>🔥 ¡ENVÍO GRATIS EN COMPRAS MAYORES A $100.000!</span>
+                    <i class="fas fa-bolt" style="color: #FFD700;"></i>
+                </div>
+            </div>
+
+            <!-- ADSENSE SUPERIOR -->
+            <div class="adsense-container">
+                <ins class="adsbygoogle"
+                     style="display:block"
+                     data-ad-client="ca-pub-6261085233541992"
+                     data-ad-slot="1234567890"
+                     data-ad-format="auto"
+                     data-full-width-responsive="true"></ins>
+                <script>
+                    (adsbygoogle = window.adsbygoogle || []).push({});
+                </script>
+            </div>
+
+            <!-- CATÁLOGO DE PRODUCTOS -->
+            <section class="catalogo">
+                <h2 class="section-title">
+                    <i class="fas fa-gem" style="color: #667eea;"></i>
+                    Productos Destacados
+                    <span style="font-size: 0.9rem; color: #667eea; margin-left: auto;" id="contador-productos">Cargando...</span>
+                </h2>
+                
+                <div class="productos-grid" id="productos-grid">
+                    <!-- Productos se cargarán automáticamente desde datos_malenitis.js -->
+                    <div style="text-align: center; padding: 50px; color: #999;">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                        <h3>Cargando productos...</h3>
+                        <p>Espera un momento por favor</p>
+                    </div>
+                </div>
+
+                <button class="btn-agregar" id="mas-articulos-btn" style="max-width: 300px; margin: 0 auto; display: none;">
+                    <i class="fas fa-chevron-down"></i>
+                    VER MÁS PRODUCTOS
+                </button>
+            </section>
+
+            <!-- CARRITO DE COMPRAS -->
+            <section class="carrito-section">
+                <div class="carrito-header">
+                    <h2 class="section-title" style="margin: 0;">
+                        <i class="fas fa-shopping-bag" style="color: #25D366;"></i>
+                        Tu Pedido
+                        <span id="contador-carrito" style="font-size: 0.9rem; color: #667eea; margin-left: 10px;">(0 productos)</span>
+                    </h2>
+                    <button id="vaciar-carrito" class="btn-eliminar">
+                        <i class="fas fa-trash-alt"></i> Vaciar Carrito
+                    </button>
+                </div>
+
+                <div class="carrito-items" id="carrito-items">
+                    <div style="text-align: center; padding: 50px; color: #999;" id="empty-cart">
+                        <i class="fas fa-shopping-basket" style="font-size: 3.5rem; margin-bottom: 15px; color: #ddd;"></i>
+                        <h3>Tu carrito está vacío</h3>
+                        <p>Agrega productos desde nuestro catálogo</p>
+                    </div>
+                </div>
+
+                <div class="carrito-resumen">
+                    <div class="resumen-item">
+                        <span>Subtotal:</span>
+                        <span>$<span id="subtotal-carrito">0</span></span>
+                    </div>
+                    <div class="resumen-item">
+                        <span>Envío:</span>
+                        <span id="envio-texto">Gratis</span>
+                    </div>
+                    <div class="resumen-item total">
+                        <span>Total:</span>
+                        <span class="total-price">$<span id="total-carrito">0</span></span>
+                    </div>
+                </div>
+
+                <button class="btn-comprar" id="btn-comprar">
+                    <i class="fab fa-whatsapp"></i>
+                    FINALIZAR COMPRA POR WHATSAPP
+                </button>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <div style="font-size: 2.2rem; margin-bottom: 15px;">
+                        <i class="fas fa-crown"></i>
+                        <span style="font-weight: 800; color: #667eea;">MALENITIS</span>
+                    </div>
+                    <p style="font-size: 1.1rem; opacity: 0.8; margin-bottom: 35px;">
+                        Tecnología que transforma tu experiencia
+                    </p>
+                    
+                    <div class="footer-info">
+                        <div class="info-item">
+                            <i class="fas fa-truck-fast" style="font-size: 2rem; color: #667eea;"></i>
+                            <div>
+                                <h4 style="color: white; margin-bottom: 5px;">Envíos Express</h4>
+                                <p>24-48 horas en CABA</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-shield-alt" style="font-size: 2rem; color: #667eea;"></i>
+                            <div>
+                                <h4 style="color: white; margin-bottom: 5px;">Garantía Total</h4>
+                                <p>6 meses en todos los productos</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-headset" style="font-size: 2rem; color: #667eea;"></i>
+                            <div>
+                                <h4 style="color: white; margin-bottom: 5px;">Soporte Premium</h4>
+                                <p>Asistencia técnica incluida</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: center; gap: 40px; margin: 30px 0; flex-wrap: wrap;">
+                        <p style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-phone-alt" style="color: #25D366;"></i> +54 11 5057-7583
+                        </p>
+                        <p style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-envelope" style="color: #667eea;"></i> keikopachas@gmail.com
+                        </p>
+                    </div>
+                    
+                    <p style="font-size: 0.85rem; opacity: 0.7; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+                        © 2026 Malenitis Premium Store. Todos los derechos reservados.
+                    </p>
+                </div>
+            </footer>
+        </div>
+
+        <!-- SIDEBAR TENDENCIAS -->
+        <div class="sidebar">
+            <div class="trends-container fade-in">
+                <div class="trends-header">
+                    <i class="fas fa-fire" style="font-size: 1.8rem; color: #667eea;"></i>
+                    <h2 style="font-size: 1.6rem; color: #1a1a2e;">Tendencias 2025</h2>
+                </div>
+                
+                <div class="trends-tabs" id="trends-tabs">
+                    <button class="tab-btn active" onclick="filtrarTendencias('todos')">
+                        <i class="fas fa-globe"></i>Todos
+                    </button>
+                    <button class="tab-btn" onclick="filtrarTendencias('crypto')">
+                        <i class="fas fa-coins"></i>Crypto
+                    </button>
+                    <button class="tab-btn" onclick="filtrarTendencias('ia')">
+                        <i class="fas fa-brain"></i>IA
+                    </button>
+                    <button class="tab-btn" onclick="filtrarTendencias('tech')">
+                        <i class="fas fa-microchip"></i>Tecnología
+                    </button>
+                </div>
+                
+                <div class="trends-content" id="trends-content">
+                    <!-- Tendencias se cargarán automáticamente desde datos_malenitis.js -->
+                    <div style="text-align: center; padding: 30px; color: #999;">
+                        <i class="fas fa-spinner fa-spin" style="margin-bottom: 15px;"></i>
+                        <p>Cargando tendencias...</p>
+                    </div>
+                </div>
+                
+                <!-- ADSENSE SIDEBAR -->
+                <div class="adsense-container" style="margin-top: 30px;">
+                    <ins class="adsbygoogle"
+                         style="display:block"
+                         data-ad-client="ca-pub-6261085233541992"
+                         data-ad-slot="1234567891"
+                         data-ad-format="auto"
+                         data-full-width-responsive="true"></ins>
+                    <script>
+                        (adsbygoogle = window.adsbygoogle || []).push({});
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ====== CONFIGURACIÓN ANALYTICS ======
+        // Trackeo inicial de página
+        gtag('event', 'page_view', {
+            'page_title': 'Malenitis - Tienda Principal',
+            'page_location': window.location.href,
+            'page_path': '/'
+        });
+        
+        // ====== VARIABLES GLOBALES ======
+        let carrito = JSON.parse(localStorage.getItem('carritoMalenitis')) || [];
+        let paginaActual = 1;
+        const productosPorPagina = 6;
+        let todosLosProductos = [];
+        
+        // ====== INICIALIZAR ======
+        document.addEventListener('DOMContentLoaded', function() {
+            // Trackeo de inicio de sesión
+            trackGAEvent('session', 'session_start', 'inicio_sesion', 1);
+            
+            actualizarContadorVisitas();
+            inicializarTienda();
+            
+            // Configurar botones con tracking
+            document.getElementById('mas-articulos-btn').addEventListener('click', function() {
+                trackGAEvent('engagement', 'click_mas_productos', 'ver_mas', 1);
+                cargarMasProductos();
+            });
+            
+            document.getElementById('vaciar-carrito').addEventListener('click', function() {
+                trackGAEvent('ecommerce', 'vaciar_carrito', 'carrito_vaciado', carrito.length);
+                vaciarCarrito();
+            });
+            
+            document.getElementById('btn-comprar').addEventListener('click', function() {
+                trackGAEvent('ecommerce', 'iniciar_checkout', 'whatsapp_checkout', carrito.length);
+                finalizarCompra();
+            });
+            
+            // Trackeo de redes sociales
+            document.querySelectorAll('.social-icon').forEach(icon => {
+                icon.addEventListener('click', function() {
+                    const red = this.className.match(/whatsapp|tiktok|instagram|facebook/)[0];
+                    trackGAEvent('social', 'click_red_social', red, 1);
+                });
+            });
+            
+            // Cargar productos desde el archivo externo
+            cargarProductosDesdeArchivo();
+            
+            console.log('✅ Malenitis - Tienda cargada correctamente');
+            console.log('📊 Google Analytics: G-G29QF0R6MF activo');
+            console.log('🔄 Sistema de integración: ACTIVO');
+        });
+        
+        // ====== CARGAR PRODUCTOS DESDE ARCHIVO EXTERNO ======
+        function cargarProductosDesdeArchivo() {
+            // Verificar si el archivo externo ya cargó los productos
+            if (window.productosMalenitis && Array.isArray(window.productosMalenitis)) {
+                todosLosProductos = window.productosMalenitis;
+                console.log(`📦 Productos cargados desde archivo externo: ${todosLosProductos.length}`);
+                
+                // Actualizar contador
+                document.getElementById('contador-productos').textContent = `${todosLosProductos.length} productos`;
+                
+                // Cargar productos en la tienda
+                cargarProductos();
+            } else {
+                // Si el archivo externo no cargó, usar datos por defecto
+                console.log('⚠️ Archivo externo no cargó, usando datos por defecto');
+                todosLosProductos = [
+                    { 
+                        id: 1, 
+                        nombre: "TV Stick 4K con Magis", 
+                        precio: 30000, 
+                        imagen: "https://i.postimg.cc/5jXnzy72/992c9a0d.jpg", 
+                        descripcion: "Todo en un solo dispositivo - Streaming en 4K Ultra HD",
+                        destacado: true
+                    },
+                    { 
+                        id: 2, 
+                        nombre: "Auriculares Bluetooth M10 Pro", 
+                        precio: 10000, 
+                        imagen: "https://i.postimg.cc/MMTtdpzL/cd7246e5.jpg", 
+                        descripcion: "Banco de carga incluido - Alta fidelidad de sonido",
+                        destacado: true
+                    },
+                    { 
+                        id: 3, 
+                        nombre: "Reloj Smartwatch Premium", 
+                        precio: 25000, 
+                        imagen: "https://i.postimg.cc/MXgtmwND/b7c6d8fa.jpg", 
+                        descripcion: "Responde mensajes sin celular - Monitor de salud",
+                        destacado: true
+                    },
+                    { 
+                        id: 4, 
+                        nombre: "TV Stick Watch Onn Pro", 
+                        precio: 35000, 
+                        imagen: "https://i.postimg.cc/mhP89kXk/67fe3df5.jpg", 
+                        descripcion: "Potencia máxima - Compatibilidad total"
+                    },
+                    { 
+                        id: 5, 
+                        nombre: "Auriculares Samsung Buds Pro", 
+                        precio: 25000, 
+                        imagen: "https://i.postimg.cc/LJ2tx8Tf/1f6e1b74.jpg", 
+                        descripcion: "Sonido envolvente - Cancelación de ruido activa"
+                    },
+                    { 
+                        id: 6, 
+                        nombre: "TV Stick Pack Emprendedor", 
+                        precio: 250000, 
+                        imagen: "https://i.postimg.cc/5jXnzy72/992c9a0d.jpg", 
+                        descripcion: "Kit completo para negocio - 10 unidades premium"
+                    }
+                ];
+                
+                cargarProductos();
+            }
+        }
+        
+        // ====== CONTADOR DE VISITAS ======
+        function actualizarContadorVisitas() {
+            let visitas = localStorage.getItem('visitasMalenitis') || 0;
+            visitas = parseInt(visitas) + 1;
+            localStorage.setItem('visitasMalenitis', visitas);
+            document.getElementById('visit-count').textContent = visitas;
+            
+            // Trackeo de visita
+            trackGAEvent('engagement', 'nueva_visita', 'contador_visitas', visitas);
+        }
+        
+        // ====== INICIALIZAR TIENDA ======
+        function inicializarTienda() {
+            actualizarCarrito();
+        }
+        
+        // ====== CARGAR PRODUCTOS ======
+        function cargarProductos() {
+            const grid = document.getElementById('productos-grid');
+            
+            // Mostrar loader mientras carga
+            if (todosLosProductos.length === 0) {
+                grid.innerHTML = `
+                    <div style="text-align: center; padding: 50px; color: #999; grid-column: 1 / -1;">
+                        <i class="fas fa-spinner fa-spin" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                        <h3>Cargando productos...</h3>
+                        <p>Espera un momento por favor</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = '';
+            
+            const inicio = (paginaActual - 1) * productosPorPagina;
+            const fin = inicio + productosPorPagina;
+            const productosAMostrar = todosLosProductos.slice(inicio, fin);
+            
+            productosAMostrar.forEach(producto => {
+                const productoHTML = `
+                    <div class="producto" data-product-id="${producto.id}" data-product-name="${producto.nombre}">
+                        ${producto.destacado ? '<div class="destacado-tag">🔥 DESTACADO</div>' : ''}
+                        <div class="producto-img">
+                            <img src="${producto.imagen}" alt="${producto.nombre}" 
+                                 onerror="this.src='https://images.unsplash.com/photo-1556656793-08538906a9f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                        </div>
+                        <h3 class="producto-titulo">${producto.nombre}</h3>
+                        <p class="producto-descripcion">${producto.descripcion}</p>
+                        <div class="producto-precio">$${producto.precio.toLocaleString('es-AR')}</div>
+                        <div class="producto-controls">
+                            <input type="number" class="cantidad-input" id="cantidad-${producto.id}" value="1" min="1" max="99">
+                            <button class="btn-agregar" onclick="agregarAlCarrito(${producto.id})">
+                                <i class="fas fa-cart-plus"></i> AGREGAR
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += productoHTML;
+            });
+            
+            // Trackeo de vista de productos
+            trackGAEvent('ecommerce', 'view_item_list', 'lista_productos', productosAMostrar.length);
+            
+            // Setup de tracking para clicks en productos
+            setTimeout(setupProductoTracking, 500);
+            
+            // Ocultar botón si no hay más productos
+            const masBtn = document.getElementById('mas-articulos-btn');
+            masBtn.style.display = fin >= todosLosProductos.length ? 'none' : 'block';
+        }
+        
+        // ====== TRACKING DE CLICKS EN PRODUCTOS ======
+        function setupProductoTracking() {
+            document.querySelectorAll('.producto').forEach((producto, index) => {
+                producto.addEventListener('click', function(e) {
+                    if (!e.target.closest('.btn-agregar') && !e.target.closest('.cantidad-input')) {
+                        const productId = this.getAttribute('data-product-id');
+                        const productName = this.getAttribute('data-product-name');
+                        const product = todosLosProductos.find(p => p.id == productId);
+                        
+                        if (product) {
+                            // Trackeo de vista de producto individual
+                            gtag('event', 'view_item', {
+                                'items': [{
+                                    'item_id': productId,
+                                    'item_name': productName,
+                                    'price': product.precio,
+                                    'item_category': 'tecnologia'
+                                }]
+                            });
+                            
+                            trackGAEvent('ecommerce', 'product_click', productName, product.precio);
+                        }
+                    }
+                });
+            });
+        }
+        
+        // ====== CARGAR MÁS PRODUCTOS ======
+        function cargarMasProductos() {
+            paginaActual++;
+            cargarProductos();
+            
+            // Trackeo de paginación
+            trackGAEvent('engagement', 'paginacion', 'pagina_' + paginaActual, 1);
+            
+            // Scroll suave
+            document.querySelector('.productos-grid').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'start' 
+            });
+        }
+        
+        // ====== AGREGAR AL CARRITO ======
+        window.agregarAlCarrito = function(id) {
+            const producto = todosLosProductos.find(p => p.id === id);
+            if (!producto) {
+                mostrarNotificacion('❌ Producto no encontrado');
+                return;
+            }
+            
+            const cantidad = parseInt(document.getElementById(`cantidad-${id}`).value) || 1;
+            
+            const itemExistente = carrito.find(item => item.id === id);
+            
+            if (itemExistente) {
+                itemExistente.cantidad += cantidad;
+            } else {
+                carrito.push({
+                    id: producto.id,
+                    nombre: producto.nombre,
+                    precio: producto.precio,
+                    cantidad: cantidad,
+                    imagen: producto.imagen
+                });
+            }
+            
+            localStorage.setItem('carritoMalenitis', JSON.stringify(carrito));
+            actualizarCarrito();
+            
+            // ====== TRACKEO DE E-COMMERCE PARA ANALYTICS ======
+            // Evento de agregar al carrito
+            gtag('event', 'add_to_cart', {
+                'currency': 'ARS',
+                'value': producto.precio * cantidad,
+                'items': [{
+                    'item_id': producto.id.toString(),
+                    'item_name': producto.nombre,
+                    'price': producto.precio,
+                    'quantity': cantidad
+                }]
+            });
+            
+            // Trackeo personalizado
+            trackGAEvent('ecommerce', 'add_to_cart', producto.nombre, producto.precio * cantidad);
+            
+            // Notificación
+            mostrarNotificacion(`✅ ${producto.nombre} agregado al carrito`);
+        };
+        
+        // ====== ACTUALIZAR CARRITO ======
+        function actualizarCarrito() {
+            const carritoItems = document.getElementById('carrito-items');
+            const emptyCart = document.getElementById('empty-cart');
+            const contadorCarrito = document.getElementById('contador-carrito');
+            
+            // Actualizar contador
+            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            contadorCarrito.textContent = `(${totalItems} ${totalItems === 1 ? 'producto' : 'productos'})`;
+            
+            if (carrito.length === 0) {
+                emptyCart.style.display = 'block';
+                carritoItems.innerHTML = '';
+                carritoItems.appendChild(emptyCart);
+                actualizarTotales();
+                return;
+            }
+            
+            emptyCart.style.display = 'none';
+            
+            let html = '';
+            carrito.forEach((item, index) => {
+                const subtotal = item.precio * item.cantidad;
+                html += `
+                    <div class="carrito-item">
+                        <div style="flex: 1;">
+                            <h4 style="font-size: 1.2rem; color: #1a1a2e; margin-bottom: 5px;">${item.nombre}</h4>
+                            <p style="color: #667eea; font-size: 0.9rem;">Precio: $${item.precio.toLocaleString('es-AR')}</p>
+                        </div>
+                        <div class="carrito-cantidad">
+                            <button onclick="modificarCantidad(${index}, -1)">-</button>
+                            <span style="font-weight: bold; min-width: 30px; text-align: center;">${item.cantidad}</span>
+                            <button onclick="modificarCantidad(${index}, 1)">+</button>
+                            <span style="font-weight: bold; margin-left: 15px; color: #25D366;">$${subtotal.toLocaleString('es-AR')}</span>
+                            <button onclick="eliminarDelCarrito(${index})" class="btn-eliminar" style="margin-left: 10px;">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            carritoItems.innerHTML = html;
+            actualizarTotales();
+        }
+        
+        // ====== ACTUALIZAR TOTALES ======
+        function actualizarTotales() {
+            let subtotal = 0;
+            let items = [];
+            
+            carrito.forEach(item => {
+                const itemTotal = item.precio * item.cantidad;
+                subtotal += itemTotal;
+                
+                items.push({
+                    'item_id': item.id.toString(),
+                    'item_name': item.nombre,
+                    'price': item.precio,
+                    'quantity': item.cantidad
+                });
+            });
+            
+            const envio = subtotal >= 100000 ? 0 : 3500;
+            const total = subtotal + envio;
+            
+            document.getElementById('subtotal-carrito').textContent = subtotal.toLocaleString('es-AR');
+            document.getElementById('total-carrito').textContent = total.toLocaleString('es-AR');
+            
+            const envioTexto = document.getElementById('envio-texto');
+            if (subtotal >= 100000) {
+                envioTexto.innerHTML = '<span style="color: #25D366;">¡GRATIS!</span>';
+            } else {
+                const faltante = 100000 - subtotal;
+                envioTexto.innerHTML = `$${envio} <small style="color: #667eea;">(Faltan $${faltante.toLocaleString('es-AR')})</small>`;
+            }
+            
+            // Trackeo de valor del carrito
+            if (carrito.length > 0) {
+                gtag('event', 'cart_updated', {
+                    'currency': 'ARS',
+                    'value': total,
+                    'items': items
+                });
+            }
+        }
+        
+        // ====== MODIFICAR CANTIDAD ======
+        window.modificarCantidad = function(index, cambio) {
+            if (carrito[index]) {
+                const producto = carrito[index];
+                const cantidadAnterior = producto.cantidad;
+                producto.cantidad += cambio;
+                
+                if (producto.cantidad <= 0) {
+                    // Trackeo de eliminación
+                    gtag('event', 'remove_from_cart', {
+                        'currency': 'ARS',
+                        'value': producto.precio * cantidadAnterior,
+                        'items': [{
+                            'item_id': producto.id.toString(),
+                            'item_name': producto.nombre,
+                            'price': producto.precio,
+                            'quantity': cantidadAnterior
+                        }]
+                    });
+                    
+                    trackGAEvent('ecommerce', 'remove_from_cart', producto.nombre, producto.precio * cantidadAnterior);
+                    
+                    carrito.splice(index, 1);
+                    mostrarNotificacion('🗑️ Producto eliminado del carrito');
+                } else {
+                    // Trackeo de modificación
+                    trackGAEvent('ecommerce', 'update_cart', producto.nombre, producto.cantidad);
+                }
+                
+                localStorage.setItem('carritoMalenitis', JSON.stringify(carrito));
+                actualizarCarrito();
+            }
+        };
+        
+        // ====== ELIMINAR DEL CARRITO ======
+        window.eliminarDelCarrito = function(index) {
+            if (carrito[index]) {
+                const producto = carrito[index];
+                const valor = producto.precio * producto.cantidad;
+                
+                // Trackeo de eliminación
+                gtag('event', 'remove_from_cart', {
+                    'currency': 'ARS',
+                    'value': valor,
+                    'items': [{
+                        'item_id': producto.id.toString(),
+                        'item_name': producto.nombre,
+                        'price': producto.precio,
+                        'quantity': producto.cantidad
+                    }]
+                });
+                
+                trackGAEvent('ecommerce', 'remove_from_cart', producto.nombre, valor);
+                
+                carrito.splice(index, 1);
+                localStorage.setItem('carritoMalenitis', JSON.stringify(carrito));
+                actualizarCarrito();
+                mostrarNotificacion('🗑️ Producto eliminado del carrito');
+            }
+        };
+        
+        // ====== VACIAR CARRITO ======
+        function vaciarCarrito() {
+            if (carrito.length === 0) {
+                mostrarNotificacion('🛒 El carrito ya está vacío');
+                return;
+            }
+            
+            if (confirm('¿Estás seguro de vaciar todo el carrito?')) {
+                // Trackeo de vaciado completo
+                let valorTotal = 0;
+                carrito.forEach(item => {
+                    valorTotal += item.precio * item.cantidad;
+                });
+                
+                gtag('event', 'cart_emptied', {
+                    'currency': 'ARS',
+                    'value': valorTotal,
+                    'num_items': carrito.length
+                });
+                
+                trackGAEvent('ecommerce', 'empty_cart', 'carrito_completo', valorTotal);
+                
+                carrito = [];
+                localStorage.setItem('carritoMalenitis', JSON.stringify(carrito));
+                actualizarCarrito();
+                mostrarNotificacion('🛒 Carrito vaciado');
+            }
+        }
+        
+        // ====== FINALIZAR COMPRA ======
+        function finalizarCompra() {
+            if (carrito.length === 0) {
+                mostrarNotificacion('🛒 Agrega productos a tu carrito primero');
+                return;
+            }
+            
+            const telefono = '541150577583';
+            
+            // ====== TRACKEO DE CHECKOUT PARA ANALYTICS ======
+            let items = [];
+            let valorTotal = 0;
+            
+            carrito.forEach((item, index) => {
+                const itemTotal = item.precio * item.cantidad;
+                valorTotal += itemTotal;
+                
+                items.push({
+                    'item_id': item.id.toString(),
+                    'item_name': item.nombre,
+                    'price': item.precio,
+                    'quantity': item.cantidad
+                });
+                
+                // Trackeo de vista de producto en checkout
+                gtag('event', 'view_item', {
+                    'currency': 'ARS',
+                    'value': itemTotal,
+                    'items': [{
+                        'item_id': item.id.toString(),
+                        'item_name': item.nombre,
+                        'price': item.precio,
+                        'quantity': item.cantidad
+                    }]
+                });
+            });
+            
+            // Evento de inicio de checkout
+            gtag('event', 'begin_checkout', {
+                'currency': 'ARS',
+                'value': valorTotal,
+                'items': items,
+                'coupon': valorTotal >= 100000 ? 'ENVIO_GRATIS' : ''
+            });
+            
+            trackGAEvent('ecommerce', 'begin_checkout', 'whatsapp_checkout', valorTotal);
+            
+            // Construir mensaje para WhatsApp
+            let mensaje = `¡Hola Malenitis! 👋\n\n*QUIERO REALIZAR ESTE PEDIDO:*\n══════════════════════\n\n`;
+            
+            carrito.forEach((item, index) => {
+                mensaje += `*${index + 1}. ${item.nombre}*\n`;
+                mensaje += `   Cantidad: ${item.cantidad}\n`;
+                mensaje += `   Precio: $${item.precio.toLocaleString('es-AR')}\n`;
+                mensaje += `   Subtotal: $${(item.precio * item.cantidad).toLocaleString('es-AR')}\n\n`;
+            });
+            
+            let subtotal = 0;
+            carrito.forEach(item => {
+                subtotal += item.precio * item.cantidad;
+            });
+            
+            const envio = subtotal >= 100000 ? 0 : 3500;
+            const total = subtotal + envio;
+            
+            mensaje += `══════════════════════\n`;
+            mensaje += `*RESUMEN DE COMPRA*\n\n`;
+            mensaje += `📦 Subtotal: $${subtotal.toLocaleString('es-AR')}\n`;
+            mensaje += `🚚 Envío: ${envio === 0 ? 'GRATIS 🎉' : `$${envio}`}\n`;
+            mensaje += `💰 *TOTAL: $${total.toLocaleString('es-AR')}*\n\n`;
+            mensaje += `¡Listo para proceder! 🛒`;
+            
+            // Trackeo de clic en WhatsApp
+            trackGAEvent('conversion', 'click_whatsapp', 'whatsapp_contact', total);
+            
+            // Evento de purchase (simulado, se completará cuando se confirme la venta)
+            gtag('event', 'purchase', {
+                'transaction_id': 'TXN_' + Date.now(),
+                'affiliation': 'Malenitis Store',
+                'value': total,
+                'currency': 'ARS',
+                'tax': 0,
+                'shipping': envio,
+                'items': items,
+                'coupon': valorTotal >= 100000 ? 'ENVIO_GRATIS' : ''
+            });
+            
+            // Abrir WhatsApp
+            window.open(`https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`, '_blank');
+        }
+        
+        // ====== NOTIFICACIONES ======
+        function mostrarNotificacion(mensaje) {
+            const notificacion = document.createElement('div');
+            notificacion.style.cssText = `
+                position: fixed;
+                top: 25px;
+                right: 25px;
+                background: white;
+                color: #333;
+                padding: 15px 25px;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+                z-index: 10000;
+                animation: fadeIn 0.4s ease;
+                font-weight: 600;
+                border-left: 5px solid #25D366;
+                max-width: 350px;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            `;
+            
+            notificacion.innerHTML = `
+                <div style="width: 30px; height: 30px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; color: white;">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div>${mensaje}</div>
+            `;
+            
+            document.body.appendChild(notificacion);
+            
+            setTimeout(() => {
+                notificacion.style.animation = 'fadeOut 0.4s ease';
+                setTimeout(() => notificacion.remove(), 400);
+            }, 3000);
+        }
+
+        // Añadir animación fadeOut
+        if (!document.querySelector('#notification-styles')) {
+            const styles = document.createElement('style');
+            styles.id = 'notification-styles';
+            styles.textContent = `
+                @keyframes fadeOut {
+                    from { opacity: 1; transform: translateX(0); }
+                    to { opacity: 0; transform: translateX(100%); }
+                }
+            `;
+            document.head.appendChild(styles);
+        }
+    </script>
+</body>
+</html>

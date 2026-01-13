@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malenitis - Panel de Administración</title>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G29QF0R6MF"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-G29QF0R6MF');
+    </script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .admin-container {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .admin-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .admin-nav {
+            background: #f8f9ff;
+            padding: 20px 30px;
+            border-bottom: 2px solid #eef2ff;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            padding: 12px 25px;
+            background: white;
+            border: 2px solid #eef2ff;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .nav-btn:hover:not(.active) {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .admin-content {
+            padding: 30px;
+            min-height: 500px;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .product-card {
+            background: #fafbff;
+            border: 2px solid #eef2ff;
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+        
+        .product-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+        }
+        
+        .product-img-preview {
+            width: 100%;
+            height: 180px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #f5f7ff 0%, #eef2ff 100%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .product-img-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #eef2ff;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #f8f9ff;
+            color: #667eea;
+            border: 2px solid #eef2ff;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .data-preview {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 30px;
+            border: 2px dashed #667eea;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .preview-title {
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .login-screen {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .login-form {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .password-input {
+            letter-spacing: 3px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .export-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .status-bar {
+            background: #f8f9ff;
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .status-connected {
+            color: #25D366;
+        }
+        
+        .status-disconnected {
+            color: #FF416C;
+        }
+        
+        .auto-sync-section {
+            background: linear-gradient(135deg, #f8f9ff 0%, #eef2ff 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px solid #667eea;
+        }
+        
+        .sync-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .sync-option {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            border: 2px solid #eef2ff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .sync-option:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .sync-option.active {
+            border-color: #25D366;
+            background: rgba(37, 211, 102, 0.1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .admin-nav {
+                flex-direction: column;
+            }
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Pantalla de Login -->
+        <div id="login-screen" class="login-screen active">
+            <div class="login-form">
+                <h1 style="color: #667eea; margin-bottom: 30px;">
+                    <i class="fas fa-lock"></i> Panel de Administración
+                </h1>
+                <p style="color: #666; margin-bottom: 30px;">
+                    Ingresa la contraseña para acceder al panel de gestión
+                </p>
+                
+                <div class="form-group">
+                    <input type="password" 
+                           id="admin-password" 
+                           class="form-input password-input"
+                           placeholder="Ingresa la contraseña"
+                           maxlength="4"
+                           oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,4)">
+                </div>
+                
+                <button class="btn btn-primary" onclick="verificarPassword()" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> Ingresar
+                </button>
+                
+                <div style="margin-top: 30px; color: #888; font-size: 0.9rem;">
+                    <p><i class="fas fa-info-circle"></i> Contraseña por defecto: 1234</p>
+                    <p><i class="fas fa-key"></i> Puedes cambiarla en Configuración</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Panel Principal (oculto inicialmente) -->
+        <div id="admin-panel" style="display: none;">
+            <div class="admin-header">
+                <h1>
+                    <i class="fas fa-crown"></i>
+                    MALENITIS - Panel de Control
+                </h1>
+                <p>Gestiona productos, precios y tendencias</p>
+            </div>
+            
+            <div class="admin-nav">
+                <button class="nav-btn active" onclick="mostrarTab('productos')">
+                    <i class="fas fa-box"></i> Productos
+                </button>
+                <button class="nav-btn" onclick="mostrarTab('nuevo-producto')">
+                    <i class="fas fa-plus-circle"></i> Nuevo Producto
+                </button>
+                <button class="nav-btn" onclick="mostrarTab('tendencias')">
+                    <i class="fas fa-fire"></i> Tendencias
+                </button>
+                <button class="nav-btn" onclick="mostrarTab('exportar')">
+                    <i class="fas fa-download"></i> Exportar Datos
+                </button>
+                <button class="nav-btn" onclick="mostrarTab('integracion')">
+                    <i class="fas fa-sync-alt"></i> Integración
+                </button>
+                <button class="nav-btn" onclick="mostrarTab('config')">
+                    <i class="fas fa-cog"></i> Configuración
+                </button>
+                <button class="nav-btn btn-danger" onclick="logout()" style="margin-left: auto;">
+                    <i class="fas fa-sign-out-alt"></i> Salir
+                </button>
+            </div>
+            
+            <div class="admin-content">
+                <!-- TAB: GESTIÓN DE PRODUCTOS -->
+                <div id="tab-productos" class="tab-content active">
+                    <h2 style="color: #1a1a2e; margin-bottom: 25px;">
+                        <i class="fas fa-boxes"></i> Gestión de Productos
+                    </h2>
+                    
+                    <div class="products-grid" id="productos-list">
+                        <!-- Los productos se cargarán aquí dinámicamente -->
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 40px;">
+                        <button class="btn btn-primary" onclick="mostrarTab('nuevo-producto')">
+                            <i class="fas fa-plus-circle"></i> Agregar Nuevo Producto
+                        </button>
+                        <button class="btn btn-success" onclick="sincronizarConSitio()" style="margin-left: 15px;">
+                            <i class="fas fa-sync-alt"></i> Sincronizar con Sitio
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- TAB: NUEVO PRODUCTO -->
+                <div id="tab-nuevo-producto" class="tab-content">
+                    <h2 style="color: #1a1a2e; margin-bottom: 25px;">
+                        <i class="fas fa-plus-circle"></i> Nuevo Producto
+                    </h2>
+                    
+                    <form id="form-nuevo-producto">
+                        <div class="form-group">
+                            <label class="form-label">Nombre del Producto *</label>
+                            <input type="text" class="form-input" id="producto-nombre" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Precio (ARS) *</label>
+                            <input type="number" class="form-input" id="producto-precio" required min="1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">URL de la Imagen *</label>
+                            <input type="url" class="form-input" id="producto-imagen" required>
+                            <small style="color: #666; display: block; margin-top: 5px;">
+                                Recomendado: Subir a <a href="https://postimages.org/" target="_blank">PostImage</a> y copiar enlace
+                            </small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Descripción *</label>
+                            <textarea class="form-input form-textarea" id="producto-descripcion" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <input type="checkbox" id="producto-destacado">
+                                Producto Destacado (aparece con etiqueta especial)
+                            </label>
+                        </div>
+                        
+                        <div style="display: flex; gap: 15px; margin-top: 30px;">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-save"></i> Guardar Producto
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="mostrarTab('productos')">
+                                <i class="fas fa-arrow-left"></i> Volver
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- Vista previa -->
+                    <div class="data-preview" style="margin-top: 40px;">
+                        <h3 class="preview-title">
+                            <i class="fas fa-eye"></i> Vista Previa
+                        </h3>
+                        <div id="producto-preview">
+                            <!-- La vista previa se actualizará automáticamente -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- TAB: TENDENCIAS -->
+                <div id="tab-tendencias" class="tab-content">
+                    <h2 style="color: #1a1a2e; margin-bottom: 25px;">
+                        <i class="fas fa-fire"></i> Gestión de Tendencias
+                    </h2>
+                    
+                    <div class="products-grid" id="tendencias-list">
+                        <!-- Las tendencias se cargarán aquí -->
+                    </div>
+                    
+                    <div style="margin-top: 40px;">
+                        <h3 style="color: #1a1a2e; margin-bottom: 20px;">
+                            <i class="fas fa-plus"></i> Nueva Tendencia
+                        </h3>
+                        
+                        <form id="form-nueva-tendencia">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <div class="form-group">
+                                    <label class="form-label">Título *</label>
+                                    <input type="text" class="form-input" id="tendencia-titulo" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Categoría *</label>
+                                    <select class="form-input" id="tendencia-categoria" required>
+                                        <option value="crypto">Crypto</option>
+                                        <option value="ia">Inteligencia Artificial</option>
+                                        <option value="tech">Tecnología</option>
+                                        <option value="gaming">Gaming</option>
+                                        <option value="finanzas">Finanzas</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Descripción *</label>
+                                <textarea class="form-input form-textarea" id="tendencia-descripcion" required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">URL del Enlace *</label>
+                                <input type="url" class="form-input" id="tendencia-enlace" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Etiqueta</label>
+                                <input type="text" class="form-input" id="tendencia-etiqueta" value="NUEVO">
+                            </div>
+                            
+                            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-plus-circle"></i> Agregar Tendencia
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- TAB: EXPORTAR DATOS -->
+                <div id="tab-exportar" class="tab-content">
+                    <h2 style="color: #1a1a2e; margin-bottom: 25px;">
+                        <i class="fas fa-database"></i> Exportar Base de Datos
+                    </h2>
+                    
+                    <div style="background: #f8f9ff; border-radius: 15px; padding: 30px;">
+                        <h3 style="color: #667eea; margin-bottom: 20px;">
+                            <i class="fas fa-download"></i> Opciones de Exportación
+                        </h3>
+                        
+                        <div class="export-buttons">
+                            <button class="btn btn-primary" onclick="exportarJSON()">
+                                <i class="fas fa-file-code"></i> Exportar como JSON
+                            </button>
+                            
+                            <button class="btn btn-success" onclick="exportarCSV()">
+                                <i class="fas fa-file-csv"></i> Exportar como CSV
+                            </button>
+                            
+                            <button class="btn btn-secondary" onclick="copiarCodigo()">
+                                <i class="fas fa-copy"></i> Copiar Código JavaScript
+                            </button>
+                            
+                            <button class="btn btn-danger" onclick="backupCompleto()">
+                                <i class="fas fa-save"></i> Backup Completo
+                            </button>
+                        </div>
+                        
+                        <div class="data-preview" style="margin-top: 30px;">
+                            <h3 class="preview-title">
+                                <i class="fas fa-code"></i> Vista del Código
+                            </h3>
+                            <pre id="codigo-exportado" style="background: white; padding: 15px; border-radius: 10px; overflow-x: auto; font-family: monospace; font-size: 0.9rem;"></pre>
+                        </div>
+                        
+                        <div style="margin-top: 30px; color: #666; font-size: 0.9rem;">
+                            <p><i class="fas fa-info-circle"></i> <strong>Instrucciones:</strong></p>
+                            <p>1. Exporta los datos como JSON o CSV</p>
+                            <p>2. Copia el código JavaScript generado</p>
+                            <p>3. Pega el código en tu archivo index.html principal</p>
+                            <p>4. Reemplaza la sección de productos existente</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- TAB: INTEGRACIÓN AUTOMÁTICA -->
+                <div id="tab-integracion" class="tab-content">
+                    <h2 style="color: #1a1a2e; margin-bottom: 25px;">
+                        <i class="fas fa-sync-alt"></i> Integración Automática
+                    </h2>
+                    
+                    <div class="status-bar">
+                        <div>
+                            <strong>Estado del Sitio:</strong>
+                            <span id="estado-sitio" class="status-disconnected">
+                                <i class="fas fa-times-circle"></i> No verificado
+                            </span>
+                        </div>
+                        <button class="btn btn-primary" onclick="verificarSitio()">
+                            <i class="fas fa-search"></i> Verificar Conexión
+                        </button>
+                    </div>
+                    
+                    <div class="auto-sync-section">
+                        <h3 style="color: #667eea; margin-bottom: 15px;">
+                            <i class="fas fa-robot"></i> Sincronización Automática
+                        </h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label">URL de tu Sitio Malenitis</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="url" 
+                                       class="form-input" 
+                                       id="url-sitio" 
+                                       placeholder="https://malenitis.com"
+                                       value="https://malenitis.com">
+                                <button class="btn btn-primary" onclick="guardarConfiguracionSitio()">
+                                    <i class="fas fa-save"></i> Guardar
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="sync-options">
+                            <div class="sync-option active" onclick="seleccionarSyncOption('manual')">
+                                <h4><i class="fas fa-hand-point-up"></i> Sincronización Manual</h4>
+                                <p>Tú controlas cuándo actualizar</p>
+                                <small>Recomendado para principiantes</small>
+                            </div>
+                            
+                            <div class="sync-option" onclick="seleccionarSyncOption('auto-guardar')">
+                                <h4><i class="fas fa-save"></i> Auto-guardar</h4>
+                                <p>Se actualiza al guardar productos</p>
+                                <small>Automático pero seguro</small>
+                            </div>
+                            
+                            <div class="sync-option" onclick="seleccionarSyncOption('tiempo-real')">
+                                <h4><i class="fas fa-bolt"></i> Tiempo Real</h4>
+                                <p>Cambios instantáneos en el sitio</p>
+                                <small>Para usuarios avanzados</small>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 30px; text-align: center;">
+                            <button class="btn btn-success btn-lg" onclick="sincronizarCompleto()">
+                                <i class="fas fa-rocket"></i> Sincronizar Todo Ahora
+                            </button>
+                            <p style="color: #666; margin-top: 10px; font-size: 0.9rem;">
+                                Esto actualizará el sitio web principal con todos los cambios
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="data-preview" style="margin-top: 40px;">
+                        <h3 class="preview-title">
+                            <i class="fas fa-terminal"></i> Log de Sincronización
+                        </h3>
+                        <div id="log-sincronizacion" style="background: white; padding: 15px; border-radius: 10px; max-height: 200px; overflow-y: auto; font-family: monospace; font-size: 0.8rem;">
+                            <!-- Logs aparecerán aquí -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- TAB: CONFIGURACIÓN -->
+                <div id="tab-config" class="tab-content">
+                    <h2 style="color: #1a1a2e; margin-bottom: 25px;">
+                        <i class="fas fa-cog"></i> Configuración del Sistema
+                    </h2>
+                    
+                    <div style="background: #f8f9ff; border-radius: 15px; padding: 30px;">
+                        <div class="form-group">
+                            <label class="form-label">Cambiar Contraseña de Administración</label>
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <input type="password" 
+                                       class="form-input" 
+                                       id="nueva-password" 
+                                       placeholder="Nueva contraseña (4 dígitos)"
+                                       maxlength="4"
+                                       style="width: 200px;">
+                                <button class="btn btn-primary" onclick="cambiarPassword()">
+                                    <i class="fas fa-key"></i> Cambiar
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 30px;">
+                            <label class="form-label">Limpiar Base de Datos</label>
+                            <div>
+                                <button class="btn btn-danger" onclick="resetearDatos()">
+                                    <i class="fas fa-trash-alt"></i> Borrar Todos los Datos
+                                </button>
+                                <small style="color: #ff4757; display: block; margin-top: 5px;">
+                                    ⚠️ Advertencia: Esta acción no se puede deshacer
+                                </small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" style="margin-top: 30px;">
+                            <label class="form-label">Importar Datos</label>
+                            <div>
+                                <input type="file" 
+                                       id="import-file" 
+                                       accept=".json,.csv" 
+                                       style="display: none;">
+                                <button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">
+                                    <i class="fas fa-upload"></i> Seleccionar Archivo
+                                </button>
+                                <small style="color: #666; display: block; margin-top: 5px;">
+                                    Soporta archivos JSON o CSV exportados previamente
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="data-preview" style="margin-top: 40px;">
+                        <h3 class="preview-title">
+                            <i class="fas fa-info-circle"></i> Información del Sistema
+                        </h3>
+                        <div id="system-info">
+                            <!-- Información del sistema se cargará aquí -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ====== CONFIGURACIÓN INICIAL ======
+        const ADMIN_PASSWORD = "1234";
+        const VERSION = "2.0.0";
+        let modoSincronizacion = "manual";
+        
+        // ====== BASE DE DATOS EN LOCALSTORAGE ======
+        
+        function inicializarBaseDatos() {
+            if (!localStorage.getItem('malenitis_productos')) {
+                const productosDefault = [
+                    { 
+                        id: 1, 
+                        nombre: "TV Stick 4K con Magis", 
+                        precio: 30000, 
+                        imagen: "https://i.postimg.cc/5jXnzy72/992c9a0d.jpg", 
+                        descripcion: "Todo en un solo dispositivo - Streaming en 4K Ultra HD",
+                        destacado: true
+                    },
+                    { 
+                        id: 2, 
+                        nombre: "Auriculares Bluetooth M10 Pro", 
+                        precio: 10000, 
+                        imagen: "https://i.postimg.cc/MMTtdpzL/cd7246e5.jpg", 
+                        descripcion: "Banco de carga incluido - Alta fidelidad de sonido",
+                        destacado: true
+                    },
+                    { 
+                        id: 3, 
+                        nombre: "Reloj Smartwatch Premium", 
+                        precio: 25000, 
+                        imagen: "https://i.postimg.cc/MXgtmwND/b7c6d8fa.jpg", 
+                        descripcion: "Responde mensajes sin celular - Monitor de salud",
+                        destacado: true
+                    },
+                    { 
+                        id: 4, 
+                        nombre: "TV Stick Watch Onn Pro", 
+                        precio: 35000, 
+                        imagen: "https://i.postimg.cc/mhP89kXk/67fe3df5.jpg", 
+                        descripcion: "Potencia máxima - Compatibilidad total"
+                    },
+                    { 
+                        id: 5, 
+                        nombre: "Auriculares Samsung Buds Pro", 
+                        precio: 25000, 
+                        imagen: "https://i.postimg.cc/LJ2tx8Tf/1f6e1b74.jpg", 
+                        descripcion: "Sonido envolvente - Cancelación de ruido activa"
+                    },
+                    { 
+                        id: 6, 
+                        nombre: "TV Stick Pack Emprendedor", 
+                        precio: 250000, 
+                        imagen: "https://i.postimg.cc/5jXnzy72/992c9a0d.jpg", 
+                        descripcion: "Kit completo para negocio - 10 unidades premium"
+                    }
+                ];
+                localStorage.setItem('malenitis_productos', JSON.stringify(productosDefault));
+            }
+            
+            if (!localStorage.getItem('malenitis_tendencias')) {
+                const tendenciasDefault = [
+                    {
+                        id: 1,
+                        titulo: "Bitcoin supera los $100k",
+                        descripcion: "Análisis técnico y predicciones para las principales criptomonedas en 2025.",
+                        categoria: "crypto",
+                        enlace: "https://coinmarketcap.com/",
+                        etiqueta: "TENDENCIA"
+                    },
+                    {
+                        id: 2,
+                        titulo: "Nuevas herramientas de IA gratuitas",
+                        descripcion: "10 herramientas de inteligencia artificial que potenciarán tu negocio sin costo.",
+                        categoria: "ia",
+                        enlace: "https://www.futurepedia.io/",
+                        etiqueta: "NUEVO"
+                    }
+                ];
+                localStorage.setItem('malenitis_tendencias', JSON.stringify(tendenciasDefault));
+            }
+            
+            if (!localStorage.getItem('malenitis_config')) {
+                const configDefault = {
+                    password: ADMIN_PASSWORD,
+                    version: VERSION,
+                    ultima_actualizacion: new Date().toISOString(),
+                    url_sitio: "https://malenitis.com",
+                    modo_sync: "manual"
+                };
+                localStorage.setItem('malenitis_config', JSON.stringify(configDefault));
+            }
+            
+            // Cargar configuración
+            const config = JSON.parse(localStorage.getItem('malenitis_config'));
+            document.getElementById('url-sitio').value = config.url_sitio || "https://malenitis.com";
+            modoSincronizacion = config.modo_sync || "manual";
+            actualizarSeleccionSync();
+        }
+        
+        // ====== FUNCIONES DE GESTIÓN ======
+        
+        function verificarPassword() {
+            const password = document.getElementById('admin-password').value;
+            const config = JSON.parse(localStorage.getItem('malenitis_config') || '{}');
+            const passwordCorrecta = config.password || ADMIN_PASSWORD;
+            
+            if (password === passwordCorrecta) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                inicializarBaseDatos();
+                cargarProductos();
+                cargarTendencias();
+                actualizarVistaPrevia();
+                actualizarInfoSistema();
+                log("Sesión iniciada correctamente");
+            } else {
+                alert('Contraseña incorrecta');
+                document.getElementById('admin-password').value = '';
+            }
+        }
+        
+        function cambiarPassword() {
+            const nuevaPassword = document.getElementById('nueva-password').value;
+            
+            if (nuevaPassword.length !== 4 || !/^\d+$/.test(nuevaPassword)) {
+                alert('La contraseña debe ser de 4 dígitos numéricos');
+                return;
+            }
+            
+            const config = JSON.parse(localStorage.getItem('malenitis_config') || '{}');
+            config.password = nuevaPassword;
+            localStorage.setItem('malenitis_config', JSON.stringify(config));
+            
+            alert('Contraseña cambiada exitosamente');
+            document.getElementById('nueva-password').value = '';
+            log("Contraseña actualizada");
+        }
+        
+        function logout() {
+            if (confirm('¿Estás seguro de salir del panel de administración?')) {
+                document.getElementById('login-screen').style.display = 'block';
+                document.getElementById('admin-panel').style.display = 'none';
+                document.getElementById('admin-password').value = '';
+                log("Sesión cerrada");
+            }
+        }
+        
+        function mostrarTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            
+            const btn = Array.from(document.querySelectorAll('.nav-btn')).find(
+                b => b.textContent.includes(tabId.replace('-', ' '))
+            );
+            if (btn) btn.classList.add('active');
+            
+            if (tabId === 'nuevo-producto') {
+                actualizarVistaPrevia();
+            }
+            
+            if (tabId === 'config') {
+                actualizarInfoSistema();
+            }
+            
+            if (tabId === 'integracion') {
+                verificarSitio();
+            }
+        }
+        
+        // ====== GESTIÓN DE PRODUCTOS ======
+        
+        function cargarProductos() {
+            const productos = JSON.parse(localStorage.getItem('malenitis_productos') || '[]');
+            const container = document.getElementById('productos-list');
+            
+            container.innerHTML = '';
+            
+            productos.forEach(producto => {
+                const productoHTML = `
+                    <div class="product-card">
+                        <div class="product-img-preview">
+                            <img src="${producto.imagen}" alt="${producto.nombre}" 
+                                 onerror="this.src='https://images.unsplash.com/photo-1556656793-08538906a9f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                        </div>
+                        
+                        <h3 style="color: #1a1a2e; margin-bottom: 10px;">${producto.nombre}</h3>
+                        <p style="color: #666; margin-bottom: 10px; font-size: 0.9rem;">${producto.descripcion}</p>
+                        <div style="color: #25D366; font-size: 1.5rem; font-weight: bold; margin: 15px 0;">
+                            $${producto.precio.toLocaleString('es-AR')}
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                            <span style="background: ${producto.destacado ? '#FF416C' : '#667eea'}; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem;">
+                                ${producto.destacado ? 'DESTACADO' : 'Producto'}
+                            </span>
+                            <span style="color: #888; font-size: 0.8rem;">
+                                ID: ${producto.id}
+                            </span>
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn btn-primary" onclick="editarProducto(${producto.id})" style="flex: 1;">
+                                <i class="fas fa-edit"></i> Editar
+                            </button>
+                            <button class="btn btn-danger" onclick="eliminarProducto(${producto.id})">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += productoHTML;
+            });
+        }
+        
+        document.getElementById('form-nuevo-producto').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const productos = JSON.parse(localStorage.getItem('malenitis_productos') || '[]');
+            const nuevoId = productos.length > 0 ? Math.max(...productos.map(p => p.id)) + 1 : 1;
+            
+            const nuevoProducto = {
+                id: nuevoId,
+                nombre: document.getElementById('producto-nombre').value,
+                precio: parseInt(document.getElementById('producto-precio').value),
+                imagen: document.getElementById('producto-imagen').value,
+                descripcion: document.getElementById('producto-descripcion').value,
+                destacado: document.getElementById('producto-destacado').checked
+            };
+            
+            productos.push(nuevoProducto);
+            localStorage.setItem('malenitis_productos', JSON.stringify(productos));
+            
+            document.getElementById('form-nuevo-producto').reset();
+            cargarProductos();
+            
+            // Sincronización automática si está configurada
+            if (modoSincronizacion === 'auto-guardar') {
+                sincronizarConSitio();
+            }
+            
+            alert('Producto agregado exitosamente');
+            log("Producto agregado: " + nuevoProducto.nombre);
+            
+            mostrarTab('productos');
+        });
+        
+        function editarProducto(id) {
+            const productos = JSON.parse(localStorage.getItem('malenitis_productos') || '[]');
+            const producto = productos.find(p => p.id === id);
+            
+            if (!producto) return;
+            
+            document.getElementById('producto-nombre').value = producto.nombre;
+            document.getElementById('producto-precio').value = producto.precio;
+            document.getElementById('producto-imagen').value = producto.imagen;
+            document.getElementById('producto-descripcion').value = producto.descripcion;
+            document.getElementById('producto-destacado').checked = producto.destacado;
+            
+            document.querySelector('#tab-nuevo-producto h2').innerHTML = `
+                <i class="fas fa-edit"></i> Editar Producto
+            `;
+            
+            const form = document.getElementById('form-nuevo-producto');
+            form.onsubmit = function(e) {
+                e.preventDefault();
+                
+                producto.nombre = document.getElementById('producto-nombre').value;
+                producto.precio = parseInt(document.getElementById('producto-precio').value);
+                producto.imagen = document.getElementById('producto-imagen').value;
+                producto.descripcion = document.getElementById('producto-descripcion').value;
+                producto.destacado = document.getElementById('producto-destacado').checked;
+                
+                localStorage.setItem('malenitis_productos', JSON.stringify(productos));
+                
+                form.reset();
+                form.onsubmit = null;
+                document.querySelector('#tab-nuevo-producto h2').innerHTML = `
+                    <i class="fas fa-plus-circle"></i> Nuevo Producto
+                `;
+                
+                cargarProductos();
+                
+                // Sincronización automática si está configurada
+                if (modoSincronizacion === 'auto-guardar') {
+                    sincronizarConSitio();
+                }
+                
+                alert('Producto actualizado exitosamente');
+                log("Producto actualizado: " + producto.nombre);
+                
+                mostrarTab('productos');
+            };
+            
+            mostrarTab('nuevo-producto');
+        }
+        
+        function eliminarProducto(id) {
+            if (!confirm('¿Estás seguro de eliminar este producto?')) return;
+            
+            let productos = JSON.parse(localStorage.getItem('malenitis_productos') || '[]');
+            const productoEliminado = productos.find(p => p.id === id);
+            productos = productos.filter(p => p.id !== id);
+            
+            localStorage.setItem('malenitis_productos', JSON.stringify(productos));
+            cargarProductos();
+            
+            alert('Producto eliminado');
+            log("Producto eliminado: " + (productoEliminado?.nombre || id));
+        }
+        
+        // ====== GESTIÓN DE TENDENCIAS ======
+        
+        function cargarTendencias() {
+            const tendencias = JSON.parse(localStorage.getItem('malenitis_tendencias') || '[]');
+            const container = document.getElementById('tendencias-list');
+            
+            container.innerHTML = '';
+            
+            tendencias.forEach(tendencia => {
+                const categoriaColor = {
+                    'crypto': '#F7931A',
+                    'ia': '#25D366',
+                    'tech': '#667eea',
+                    'gaming': '#FF416C',
+                    'finanzas': '#764ba2'
+                }[tendencia.categoria] || '#667eea';
+                
+                const tendenciaHTML = `
+                    <div class="product-card">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                            <span style="background: ${categoriaColor}; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; text-transform: uppercase;">
+                                ${tendencia.categoria}
+                            </span>
+                            <span style="background: #FF416C; color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">
+                                ${tendencia.etiqueta}
+                            </span>
+                        </div>
+                        
+                        <h3 style="color: #1a1a2e; margin-bottom: 10px;">${tendencia.titulo}</h3>
+                        <p style="color: #666; margin-bottom: 15px; font-size: 0.9rem;">
+                            ${tendencia.descripcion}
+                        </p>
+                        
+                        <div style="color: #888; font-size: 0.8rem; margin-bottom: 15px;">
+                            <i class="fas fa-link"></i> ${tendencia.enlace.substring(0, 50)}...
+                        </div>
+                        
+                        <div class="product-actions">
+                            <button class="btn btn-primary" onclick="editarTendencia(${tendencia.id})" style="flex: 1;">
+                                <i class="fas fa-edit"></i> Editar
+                            </button>
+                            <button class="btn btn-danger" onclick="eliminarTendencia(${tendencia.id})">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += tendenciaHTML;
+            });
+        }
+        
+        document.getElementById('form-nueva-tendencia').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const tendencias = JSON.parse(localStorage.getItem('malenitis_tendencias') || '[]');
+            const nuevoId = tendencias.length > 0 ? Math.max(...tendencias.map(t => t.id)) + 1 : 1;
+            
+            const nuevaTendencia = {
+                id: nuevoId,
+                titulo: document.getElementById('tendencia-titulo').value,
+                descripcion: document.getElementById('tendencia-descripcion').value,
+                categoria: document.getElementById('tendencia-categoria').value,
+                enlace: document.getElementById('tendencia-enlace').value,
+                etiqueta: document.getElementById('tendencia-etiqueta').value
+            };
+            
+            tendencias.push(nuevaTendencia);
+            localStorage.setItem('malenitis_tendencias', JSON.stringify(tendencias));
+            
+            this.reset();
+            document.getElementById('tendencia-etiqueta').value = 'NUEVO';
+            cargarTendencias();
+            
+            alert('Tendencia agregada exitosamente');
+            log("Tendencia agregada: " + nuevaTendencia.titulo);
+        });
+        
+        // ====== SISTEMA DE INTEGRACIÓN AUTOMÁTICA ======
+        
+        function verificarSitio() {
+            const url = document.getElementById('url-sitio').value;
+            log("Verificando conexión con: " + url);
+            
+            const estadoSitio = document.getElementById('estado-sitio');
+            estadoSitio.className = 'status-disconnected';
+            estadoSitio.innerHTML = '<i class="fas fa-sync fa-spin"></i> Verificando...';
+            
+            // Intentar cargar el favicon del sitio para verificar conexión
+            const testUrl = url.replace(/\/$/, '') + '/favicon.ico';
+            const img = new Image();
+            
+            img.onload = function() {
+                estadoSitio.className = 'status-connected';
+                estadoSitio.innerHTML = '<i class="fas fa-check-circle"></i> Conectado';
+                log("✅ Conexión verificada exitosamente con " + url);
+            };
+            
+            img.onerror = function() {
+                // Intentar con otra forma
+                fetch(url, { mode: 'no-cors' })
+                    .then(() => {
+                        estadoSitio.className = 'status-connected';
+                        estadoSitio.innerHTML = '<i class="fas fa-check-circle"></i> Conectado';
+                        log("✅ Conexión verificada exitosamente (no-cors)");
+                    })
+                    .catch(() => {
+                        estadoSitio.className = 'status-disconnected';
+                        estadoSitio.innerHTML = '<i class="fas fa-times-circle"></i> No conectado';
+                        log("⚠️ No se pudo verificar la conexión. El sitio podría estar offline.");
+                    });
+            };
+            
+            img.src = testUrl;
+        }
+        
+        function guardarConfiguracionSitio() {
+            const url = document.getElementById('url-sitio').value;
+            const config = JSON.parse(localStorage.getItem('malenitis_config') || '{}');
+            config.url_sitio = url;
+            config.modo_sync = modoSincronizacion;
+            localStorage.setItem('malenitis_config', JSON.stringify(config));
+            
+            alert('Configuración guardada');
+            log("Configuración guardada - URL: " + url + ", Modo: " + modoSincronizacion);
+        }
+        
+        function seleccionarSyncOption(modo) {
+            modoSincronizacion = modo;
+            actualizarSeleccionSync();
+            guardarConfiguracionSitio();
+            log("Modo de sincronización cambiado a: " + modo);
+        }
+        
+        function actualizarSeleccionSync() {
+            document.querySelectorAll('.sync-option').forEach(opt => {
+                opt.classList.remove('active');
+            });
+            
+            const opcionActiva = document.querySelector(`.sync-option:nth-child(${
+                modoSincronizacion === 'manual' ? 1 :
+                modoSincronizacion === 'auto-guardar' ? 2 : 3
+            })`);
+            
+            if (opcionActiva) {
+                opcionActiva.classList.add('active');
+            }
+        }
+        
+        function sincronizarConSitio() {
+            const productos = JSON.parse(localStorage.getItem('malenitis_productos') || '[]');
+            const tendencias = JSON.parse(localStorage.getItem('malenitis_tendencias') || '[]');
+            
+            // Generar el archivo de datos completo
+            const datosCompletos = {
+                productos: productos,
+                tendencias: tendencias,
+                config: {
+                    version: VERSION,
+                    ultima_actualizacion: new Date().toISOString()
+                }
+            };
+            
+            // Generar código JavaScript para el sitio
+            const codigoJS = generarCodigoSitio(datosCompletos);
+            
+            // Crear archivo descargable
+            const blob = new Blob([codigoJS], { type: 'application/javascript' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'datos_malenitis.js';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            log("📁 Archivo 'datos_malenitis.js' generado y listo para subir");
+            
+            // Mostrar instrucciones
+            alert('✅ Archivo generado exitosamente.\n\nAHORA DEBES:\n1. Subir "datos_malenitis.js" a tu hosting\n2. Reemplazar el archivo existente\n3. Los cambios se verán inmediatamente en malenitis.com');
+            
+            // Actualizar timestamp
+            const config = JSON.parse(localStorage.getItem('malenitis_config') || '{}');
+            config.ultima_actualizacion = new Date().toISOString();
+            localStorage.setItem('malenitis_config', JSON.stringify(config));
+            actualizarInfoSistema();
+        }
+        
+        function sincronizarCompleto() {
+            if (!confirm('¿Sincronizar todos los productos y tendencias con el sitio web?\nEsto generará un nuevo archivo JavaScript.')) return;
+            
+            sincronizarConSitio();
+            log("✅ Sincronización completa iniciada");
+        }
+        
+        function generarCodigoSitio(datosCompletos) {
+            const productos = datosCompletos.productos || [];
+            const tendencias = datosCompletos.tendencias || [];
+            
+            return `// ====== BASE DE DATOS DE PRODUCTOS MALENITIS ======
+// Archivo generado automáticamente desde el Panel de Administración
+// Actualizado: ${new Date().toLocaleString('es-AR')}
+// Versión: ${datosCompletos.config?.version || VERSION}
+
+// ====== PRODUCTOS ======
+const productosMalenitis = ${JSON.stringify(productos, null, 2)};
+
+// ====== TENDENCIAS ======
+const tendenciasMalenitis = ${JSON.stringify(tendencias, null, 2)};
+
+// ====== FUNCIONES PRINCIPALES ======
+
+// 1. CARGAR PRODUCTOS EN LA TIENDA
+function cargarProductosEnTienda() {
+    const grid = document.getElementById('productos-grid');
+    if (!grid) return;
+    
+    let html = '';
+    
+    productosMalenitis.forEach(producto => {
+        html += \`
+            <div class="producto" data-product-id="\${producto.id}" data-product-name="\${producto.nombre}">
+                \${producto.destacado ? '<div class="destacado-tag">🔥 DESTACADO</div>' : ''}
+                <div class="producto-img">
+                    <img src="\${producto.imagen}" alt="\${producto.nombre}" 
+                         onerror="this.src='https://images.unsplash.com/photo-1556656793-08538906a9f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                </div>
+                <h3 class="producto-titulo">\${producto.nombre}</h3>
+                <p class="producto-descripcion">\${producto.descripcion}</p>
+                <div class="producto-precio">$\${producto.precio.toLocaleString('es-AR')}</div>
+                <div class="producto-controls">
+                    <input type="number" class="cantidad-input" id="cantidad-\${producto.id}" value="1" min="1" max="99">
+                    <button class="btn-agregar" onclick="agregarAlCarrito(\${producto.id})">
+                        <i class="fas fa-cart-plus"></i> AGREGAR
+                    </button>
+                </div>
+            </div>
+        \`;
+    });
+    
+    grid.innerHTML = html;
+    
+    // Configurar tracking de productos
+    setTimeout(() => {
+        document.querySelectorAll('.producto').forEach((producto, index) => {
+            producto.addEventListener('click', function(e) {
+                if (!e.target.closest('.btn-agregar') && !e.target.closest('.cantidad-input')) {
+                    const productId = this.getAttribute('data-product-id');
+                    const productName = this.getAttribute('data-product-name');
+                    const product = productosMalenitis.find(p => p.id == productId);
+                    
+                    if (product) {
+                        // Trackeo de vista de producto individual
+                        gtag('event', 'view_item', {
+                            'items': [{
+                                'item_id': productId,
+                                'item_name': productName,
+                                'price': product.precio,
+                                'item_category': 'tecnologia'
+                            }]
+                        });
+                    }
+                }
+            });
+        });
+    }, 500);
+}
+
+// 2. CARGAR TENDENCIAS EN SIDEBAR
+function cargarTendenciasEnTienda() {
+    const content = document.getElementById('trends-content');
+    if (!content) return;
+    
+    let html = '';
+    
+    tendenciasMalenitis.forEach(trend => {
+        const categoriaColor = {
+            'crypto': 'crypto',
+            'ia': 'ia',
+            'tech': 'tech',
+            'gaming': 'gaming',
+            'finanzas': 'finanzas'
+        }[trend.categoria] || 'crypto';
+        
+        html += \`
+            <div class="trend-item">
+                <span class="trend-category \${categoriaColor}">\${trend.categoria.toUpperCase()}</span>
+                <h3 class="trend-title">\${trend.titulo}</h3>
+                <p class="trend-description">\${trend.descripcion}</p>
+                <a href="\${trend.enlace}" class="trend-link" target="_blank">
+                    Ver más <i class="fas fa-arrow-right"></i>
+                </a>
+                <div style="display: flex; justify-content: space-between; margin-top: 15px; font-size: 0.8rem; color: #888;">
+                    <span style="color: #FF416C; font-weight: 600;">
+                        <i class="fas fa-bolt"></i> \${trend.etiqueta}
+                    </span>
+                </div>
+            </div>
+        \`;
+    });
+    
+    content.innerHTML = html;
+    
+    // Si no hay resultados
+    if (tendenciasMalenitis.length === 0) {
+        content.innerHTML = \`
+            <div style="text-align: center; padding: 40px 20px; color: #888;">
+                <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                <h3>No hay tendencias en esta categoría</h3>
+                <p>Pronto agregaremos más contenido.</p>
+            </div>
+        \`;
+    }
+}
+
+// 3. FUNCIÓN DE FILTRADO DE TENDENCIAS
+window.filtrarTendencias = function(categoria) {
+    const content = document.getElementById('trends-content');
+    const tabs = document.querySelectorAll('.tab-btn');
+    
+    if (!content || !tabs.length) return;
+    
+    // Actualizar pestañas activas
+    tabs.forEach(tab => tab.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    // Filtrar tendencias
+    let tendenciasFiltradas = tendenciasMalenitis;
+    if (categoria !== 'todos') {
+        tendenciasFiltradas = tendenciasMalenitis.filter(t => t.categoria === categoria);
+    }
+    
+    // Mostrar tendencias
+    content.innerHTML = '';
+    tendenciasFiltradas.forEach(trend => {
+        const categoriaColor = {
+            'crypto': 'crypto',
+            'ia': 'ia',
+            'tech': 'tech',
+            'gaming': 'gaming',
+            'finanzas': 'finanzas'
+        }[trend.categoria] || 'crypto';
+        
+        content.innerHTML += \`
+            <div class="trend-item">
+                <span class="trend-category \${categoriaColor}">\${trend.categoria.toUpperCase()}</span>
+                <h3 class="trend-title">\${trend.titulo}</h3>
+                <p class="trend-description">\${trend.descripcion}</p>
+                <a href="\${trend.enlace}" class="trend-link" target="_blank">
+                    Ver más <i class="fas fa-arrow-right"></i>
+                </a>
+                <div style="display: flex; justify-content: space-between; margin-top: 15px; font-size: 0.8rem; color: #888;">
+                    <span style="color: #FF416C; font-weight: 600;">
+                        <i class="fas fa-bolt"></i> \${trend.etiqueta}
+                    </span>
+                </div>
+            </div>
+        \`;
+    });
+    
+    // Si no hay resultados
+    if (tendenciasFiltradas.length === 0) {
+        content.innerHTML = \`
+            <div style="text-align: center; padding: 40px 20px; color: #888;">
+                <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                <h3>No hay tendencias en esta categoría</h3>
+                <p>Pronto agregaremos más contenido.</p>
+            </div>
+        \`;
+    }
+};
+
+// ====== INICIALIZACIÓN ======
+document.addEventListener('DOMContentLoaded', function() {
+    // Cargar productos
+    cargarProductosEnTienda();
+    
+    // Cargar tendencias
+    cargarTendenciasEnTienda();
+    
+    console.log('✅ Malenitis - Datos cargados desde archivo externo');
+    console.log(\`📊 Productos: \${productosMalenitis.length}\`);
+    console.log(\`📈 Tendencias: \${tendenciasMalenitis.length}\`);
+});
+
+// También funciona si el DOM ya está cargado
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    cargarProductosEnTienda();
+    cargarTendenciasEnTienda();
+}
+
+// Exportar variables globales para compatibilidad
+window.productosMalenitis = productosMalenitis;
+window.tendenciasMalenitis = tendenciasMalenitis;
+window.cargarProductosEnTienda = cargarProductosEnTienda;
+window.cargarTendenciasEnTienda = cargarTendenciasEnTienda;
+`;
+        }
+        
+        // ====== FUNCIONES AUXILIARES ======
+        
+        function log(mensaje) {
+            const logContainer = document.getElementById('log-sincronizacion');
+            const timestamp = new Date().toLocaleTimeString('es-AR');
+            const logEntry = document.createElement('div');
+            logEntry.textContent = `[${timestamp}] ${mensaje}`;
+            logContainer.prepend(logEntry);
+            
+            // Limitar a 50 mensajes
+            if (logContainer.children.length > 50) {
+                logContainer.removeChild(logContainer.lastChild);
+            }
+        }
+        
+        function actualizarVistaPrevia() {
+            const previewHTML = `
+                <div style="background: white; border-radius: 15px; padding: 20px; border: 2px solid #eef2ff;">
+                    <h4 style="color: #1a1a2e; margin-bottom: 15px;">${document.getElementById('producto-nombre').value || 'Nombre del producto'}</h4>
+                    <div style="color: #25D366; font-size: 1.3rem; font-weight: bold; margin-bottom: 15px;">
+                        $${(parseInt(document.getElementById('producto-precio').value) || 0).toLocaleString('es-AR')}
+                    </div>
+                    <p style="color: #666; margin-bottom: 15px;">
+                        ${document.getElementById('producto-descripcion').value || 'Descripción del producto...'}
+                    </p>
+                    ${document.getElementById('producto-destacado').checked ? '<span style="background: #FF416C; color: white; padding: 5px 10px; border-radius: 15px; font-size: 0.8rem;">DESTACADO</span>' : ''}
+                </div>
+            `;
+            
+            document.getElementById('producto-preview').innerHTML = previewHTML;
+        }
+        
+        function actualizarInfoSistema() {
+            const config = JSON.parse(localStorage.getItem('malenitis_config') || '{}');
+            const productos = JSON.parse(localStorage.getItem('malenitis_productos') || '[]');
+            const tendencias = JSON.parse(localStorage.getItem('malenitis_tendencias') || '[]');
+            
+            const infoHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div style="background: white; padding: 15px; border-radius: 10px; border-left: 4px solid #667eea;">
+                        <div style="color: #888; font-size: 0.9rem;">Productos</div>
+                        <div style="font-size: 2rem; font-weight: bold; color: #1a1a2e;">${productos.length}</div>
+                    </div>
+                    
+                    <div style="background: white; padding: 15px; border-radius: 10px; border-left: 4px solid #FF416C;">
+                        <div style="color: #888; font-size: 0.9rem;">Tendencias</div>
+                        <div style="font-size: 2rem; font-weight: bold; color: #1a1a2e;">${tendencias.length}</div>
+                    </div>
+                    
+                    <div style="background: white; padding: 15px; border-radius: 10px; border-left: 4px solid #25D366;">
+                        <div style="color: #888; font-size: 0.9rem;">Versión</div>
+                        <div style="font-size: 1.2rem; font-weight: bold; color: #1a1a2e;">${config.version || VERSION}</div>
+                    </div>
+                    
+                    <div style="background: white; padding: 15px; border-radius: 10px; border-left: 4px solid #764ba2;">
+                        <div style="color: #888; font-size: 0.9rem;">Última sincronización</div>
+                        <div style="font-size: 0.9rem; color: #1a1a2e;">
+                            ${config.ultima_actualizacion ? new Date(config.ultima_actualizacion).toLocaleString('es-AR') : 'No disponible'}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('system-info').innerHTML = infoHTML;
+        }
+        
+        // ====== FUNCIONES DE EXPORTACIÓN ======
+        
+        function exportarJSON() {
+            const productos = JSON.parse(localStorage.getItem('malenitis_productos') || '[]');
+            const tendencias = JSON.parse(localStorage.getItem('malenitis_tendencias') || '[]');
+            
+            const data = {
+                productos: productos,
+                tendencias: tendencias,
+                exportado: new Date().toISOString(),
+                version: VERSION
+            };
+            
+            const jsonStr = JSON.stringify(data, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `malenitis_backup_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            document.getElementById('codigo-exportado').textContent = jsonStr;
+            alert('Datos exportados como JSON');
+            log("Exportado como JSON");
+        }
+        
+        function exportarCSV() {
+            const productos = JSON.parse(localStorage.getItem('malenitis_productos') || '[]');
+            let csv = 'ID,Nombre,Precio,Imagen,Descripción,Destacado\n';
+            
+            productos.forEach(p => {
+                csv += `${p.id},"${p.nombre}",${p.precio},"${p.imagen}","${p.descripcion}",${p.destacado}\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `productos_malenitis_${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('Productos exportados como CSV');
+            log("Exportado como CSV");
+        }
+        
+        function copiarCodigo() {
+            const productos = JSON.parse(localStorage.getItem('malenitis_productos') || '[]');
+            const tendencias = JSON.parse(localStorage.getItem('malenitis_tendencias') || '[]');
+            
+            const datosCompletos = {
+                productos: productos,
+                tendencias: tendencias,
+                config: {
+                    version: VERSION,
+                    ultima_actualizacion: new Date().toISOString()
+                }
+            };
+            
+            const jsCode = generarCodigoSitio(datosCompletos);
+            
+            navigator.clipboard.writeText(jsCode).then(() => {
+                document.getElementById('codigo-exportado').textContent = jsCode;
+                alert('Código copiado al portapapeles');
+                log("Código copiado al portapapeles");
+            }).catch(err => {
+                alert('Error al copiar: ' + err);
+            });
+        }
+        
+        function backupCompleto() {
+            const data = {
+                productos: JSON.parse(localStorage.getItem('malenitis_productos') || '[]'),
+                tendencias: JSON.parse(localStorage.getItem('malenitis_tendencias') || '[]'),
+                config: JSON.parse(localStorage.getItem('malenitis_config') || '{}'),
+                timestamp: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `malenitis_complete_backup_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('Backup completo creado');
+            log("Backup completo creado");
+        }
+        
+        function resetearDatos() {
+            if (confirm('¿ESTÁS SEGURO?\n\nEsta acción borrará TODOS los productos y tendencias.\nNo se puede deshacer.')) {
+                if (prompt('Escribe "BORRAR TODO" para confirmar:') === 'BORRAR TODO') {
+                    localStorage.removeItem('malenitis_productos');
+                    localStorage.removeItem('malenitis_tendencias');
+                    
+                    // Inicializar con datos por defecto
+                    inicializarBaseDatos();
+                    cargarProductos();
+                    cargarTendencias();
+                    actualizarInfoSistema();
+                    
+                    alert('Base de datos restablecida a valores por defecto');
+                    log("Base de datos reseteada");
+                }
+            }
+        }
+        
+        // ====== INICIALIZACIÓN ======
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Vista previa en tiempo real
+            const camposPreview = ['producto-nombre', 'producto-precio', 'producto-descripcion'];
+            camposPreview.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('input', actualizarVistaPrevia);
+                }
+            });
+            
+            const destacado = document.getElementById('producto-destacado');
+            if (destacado) {
+                destacado.addEventListener('change', actualizarVistaPrevia);
+            }
+            
+            // Enter para login
+            const passwordInput = document.getElementById('admin-password');
+            if (passwordInput) {
+                passwordInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') verificarPassword();
+                });
+            }
+            
+            // Importar archivos
+            const importFile = document.getElementById('import-file');
+            if (importFile) {
+                importFile.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        try {
+                            const data = JSON.parse(event.target.result);
+                            
+                            if (data.productos) {
+                                localStorage.setItem('malenitis_productos', JSON.stringify(data.productos));
+                            }
+                            if (data.tendencias) {
+                                localStorage.setItem('malenitis_tendencias', JSON.stringify(data.tendencias));
+                            }
+                            if (data.config) {
+                                localStorage.setItem('malenitis_config', JSON.stringify(data.config));
+                            }
+                            
+                            cargarProductos();
+                            cargarTendencias();
+                            actualizarInfoSistema();
+                            
+                            alert('Datos importados exitosamente');
+                            log("Datos importados desde archivo");
+                        } catch (error) {
+                            alert('Error al importar datos: ' + error.message);
+                        }
+                        
+                        e.target.value = '';
+                    };
+                    
+                    reader.readAsText(file);
+                });
+            }
+            
+            // Inicializar
+            inicializarBaseDatos();
+            log("Sistema inicializado - Versión " + VERSION);
+        });
+    </script>
+</body>
+</html>
